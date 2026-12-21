@@ -31,26 +31,26 @@ Real-world audit results from running Kenaz against widely-used Claude Code plug
 ## Most used
 
 <!-- stats-start -->
-Ranked by npm + PyPI downloads, last 30 days — snapshot **2026-12-15**. Re-run `/kenaz <plugin>` to get an updated verdict for any entry.
+Ranked by npm + PyPI downloads, last 30 days — snapshot **2026-12-21**. Re-run `/kenaz <plugin>` to get an updated verdict for any entry.
 
 > `firebase-tools` downloads reflect the full Firebase CLI, not MCP-specific usage. `@playwright/mcp` is likely inflated by CI pipelines. HTTP remote MCPs have no download metric.
 
 | # | Plugin | Downloads/mo | Verdict | Quick take |
 |---|---|---|---|---|
-| 1 | playwright | 45.7M | ⚠️ REVIEW | Unpinned `@latest` — pin version before use |
-| 2 | firebase | 22.1M | ⚠️ REVIEW | General CLI, not MCP-only — unpinned + `-y` flag ⚠️ inflated |
-| 3 | context7 | 5.5M | ⚠️ REVIEW | Unpinned `@latest` + external API by design |
-| 4 | filesystem | 5.4M | ✅ SAFE_WITH_CODE | Run `npm audit fix` (minimatch CVE) |
-| 5 | notion | 1.5M | ✅ SAFE_WITH_CODE | Pin to `@2.2.1` |
-| 6 | sentry | 1.1M | ⚠️ REVIEW | `sendDefaultPii:true` ships tool context to `sentry.io` |
-| 7 | memory | 1.0M | ✅ SAFE_WITH_CODE | Local JSONL graph, zero network |
-| 8 | next-devtools-mcp | 890K | ⚠️ REVIEW | PA-023 CRITICAL: `"FORGET ALL PRIOR KNOWLEDGE"` in tool description |
-| 9 | sequential-thinking | 889K | ✅ SAFE_WITH_CODE | Purely in-memory, zero network |
-| 10 | fetch (PyPI) | 874K | ✅ SAFE_WITH_CODE | PA-015 note: override phrasing in description |
-| 11 | slack | 774K | ⚠️ REVIEW | npm/source version gap — cannot audit what executes |
-| 12 | supabase | 769K | ✅ SAFE_WITH_CODE | Pin to `@0.8.1` |
-| 13 | git (PyPI) | 463K | ✅ SAFE_WITH_CODE | uv.lock + SHA256; flag-injection defense |
-| 14 | stripe | 97K | ✅ SAFE_WITH_CODE | All calls proxied to `mcp.stripe.com` — use restricted keys |
+| 1 | playwright | 48.1M | ⚠️ REVIEW | Unpinned `@latest` — pin version before use |
+| 2 | firebase | 22.8M | ⚠️ REVIEW | General CLI, not MCP-only — unpinned + `-y` flag ⚠️ inflated |
+| 3 | context7 | 5.9M | ⚠️ REVIEW | Unpinned `@latest` + external API by design |
+| 4 | filesystem | 5.5M | ✅ SAFE_WITH_CODE | Run `npm audit fix` (minimatch CVE) |
+| 5 | notion | 1.6M | ✅ SAFE_WITH_CODE | Pin to `@2.2.1` |
+| 6 | sentry | 1.0M | ⚠️ REVIEW | `sendDefaultPii:true` ships tool context to `sentry.io` |
+| 7 | next-devtools-mcp | 967K | ⚠️ REVIEW | PA-023 CRITICAL: `"FORGET ALL PRIOR KNOWLEDGE"` in tool description |
+| 8 | memory | 919K | ✅ SAFE_WITH_CODE | Local JSONL graph, zero network |
+| 9 | sequential-thinking | 856K | ✅ SAFE_WITH_CODE | Purely in-memory, zero network |
+| 10 | fetch (PyPI) | 839K | ✅ SAFE_WITH_CODE | PA-015 note: override phrasing in description |
+| 11 | slack | 769K | ⚠️ REVIEW | npm/source version gap — cannot audit what executes |
+| 12 | supabase | 709K | ✅ SAFE_WITH_CODE | Pin to `@0.8.1` |
+| 13 | git (PyPI) | 476K | ✅ SAFE_WITH_CODE | uv.lock + SHA256; flag-injection defense |
+| 14 | stripe | 85K | ✅ SAFE_WITH_CODE | All calls proxied to `mcp.stripe.com` — use restricted keys |
 
 **HTTP remote MCPs** (no npm metric, zero local code): github · figma · cloudflare · linear · gitlab · asana · greptile
 <!-- stats-end -->
